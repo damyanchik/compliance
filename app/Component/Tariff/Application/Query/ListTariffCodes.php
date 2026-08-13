@@ -15,8 +15,7 @@ readonly class ListTariffCodes
         ?string $search,
         ?int $perPage,
         ?int $page,
-    ): PaginatedResult
-    {
+    ): PaginatedResult {
         return $this->tariffCodeRepository->list(
             search: $search,
             perPage: $perPage,

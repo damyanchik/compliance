@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Component\Tariff\Presentation\Http\ViewModel;
 
-use Carbon\Carbon;
 use App\Component\Tariff\Application\DTO\TariffCodeDto;
+use Carbon\Carbon;
 use Illuminate\Contracts\Support\Arrayable;
 
 /** @implements Arrayable<string, mixed> */
@@ -18,8 +18,7 @@ readonly class TariffCodeViewModel implements Arrayable
         private string $level,
         private Carbon $validFrom,
         private Carbon $validTo,
-    )
-    {}
+    ) {}
 
     public static function fromTariffCodeDto(TariffCodeDto $dto): self
     {

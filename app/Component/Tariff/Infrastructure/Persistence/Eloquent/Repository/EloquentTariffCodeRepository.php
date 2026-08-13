@@ -19,16 +19,15 @@ readonly class EloquentTariffCodeRepository implements TariffCodeRepository
         ?string $search = null,
         int $perPage = 20,
         int $page = 1,
-    ): PaginatedResult
-    {
+    ): PaginatedResult {
         $paginator = TariffCodeEntity::query()
             ->orderBy('code')
             ->when(
                 value: $search,
                 callback: fn (Builder $query) => $query->where(
                     fn (Builder $query) => $query
-                        ->where('code', 'like', $search . '%')
-                        ->orWhere('description', 'like', '%' . $search . '%')
+                        ->where('code', 'like', $search.'%')
+                        ->orWhere('description', 'like', '%'.$search.'%')
                 ),
             )
             ->paginate(
@@ -39,8 +38,7 @@ readonly class EloquentTariffCodeRepository implements TariffCodeRepository
         return new PaginatedResult(
             items: $paginator->getCollection()
                 ->map(
-                    fn (TariffCodeEntity $entity) =>
-                    $this->mapper->mapFromEntityToTariffCodeDto($entity),
+                    fn (TariffCodeEntity $entity) => $this->mapper->mapFromEntityToTariffCodeDto($entity),
                 )
                 ->all(),
             currentPage: $paginator->currentPage(),
@@ -53,7 +51,7 @@ readonly class EloquentTariffCodeRepository implements TariffCodeRepository
     public function findByCode(string $code): ?TariffCodeDto
     {
         $entity = TariffCodeEntity::query()
-            ->where('code','=', $code)
+            ->where('code', '=', $code)
             ->first();
 
         return $entity !== null

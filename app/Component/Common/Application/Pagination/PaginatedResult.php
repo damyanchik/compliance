@@ -24,8 +24,7 @@ readonly class PaginatedResult
      *
      * @template U
      *
-     * @param callable(T): U $callback
-     *
+     * @param  callable(T): U  $callback
      * @return PaginatedResult<U>
      */
     public function map(callable $callback): self
