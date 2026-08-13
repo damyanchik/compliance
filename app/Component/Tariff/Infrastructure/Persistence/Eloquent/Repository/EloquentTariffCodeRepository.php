@@ -16,9 +16,9 @@ readonly class EloquentTariffCodeRepository implements TariffCodeRepository
     public function __construct(private TariffCodeMapper $mapper) {}
 
     public function list(
-        ?string $search = null,
-        int $perPage = 20,
-        int $page = 1,
+        ?string $search,
+        ?int $perPage,
+        ?int $page,
     ): PaginatedResult {
         $paginator = TariffCodeEntity::query()
             ->orderBy('code')
@@ -31,14 +31,14 @@ readonly class EloquentTariffCodeRepository implements TariffCodeRepository
                 ),
             )
             ->paginate(
-                perPage: $perPage,
-                page: $page,
+                perPage: $perPage ?? 15,
+                page: $page ?? 1,
             );
 
         return new PaginatedResult(
             items: $paginator->getCollection()
                 ->map(
-                    fn (TariffCodeEntity $entity) => $this->mapper->mapFromEntityToTariffCodeDto($entity),
+                    fn (TariffCodeEntity $entity): TariffCodeDto => $this->mapper->mapFromEntityToTariffCodeDto($entity),
                 )
                 ->all(),
             currentPage: $paginator->currentPage(),

@@ -11,8 +11,9 @@ interface TariffCodeRepository
 {
     /** @return PaginatedResult<TariffCodeDto> */
     public function list(
-        ?string $search = null,
-        int $perPage = 20
+        ?string $search,
+        ?int $perPage,
+        ?int $page,
     ): PaginatedResult;
 
     public function findByCode(string $code): ?TariffCodeDto;

@@ -39,8 +39,8 @@ readonly class TariffCodeViewModel implements Arrayable
             'code' => $this->code,
             'description' => $this->description,
             'level' => $this->level,
-            'valid_from' => $this->validFrom?->toDateString(),
-            'valid_to' => $this->validTo?->toDateString(),
+            'valid_from' => $this->validFrom->toDateString(),
+            'valid_to' => $this->validTo->toDateString(),
         ];
     }
 }

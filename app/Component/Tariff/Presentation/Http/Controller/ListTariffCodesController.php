@@ -23,7 +23,7 @@ readonly class ListTariffCodesController
         );
 
         $result = $result->map(
-            fn (TariffCodeDto $dto) => TariffCodeViewModel::fromTariffCodeDto($dto)->toArray(),
+            fn (TariffCodeDto $dto): array => TariffCodeViewModel::fromTariffCodeDto($dto)->toArray(),
         );
 
         return response()->json([

@@ -15,7 +15,7 @@ class TariffCodeMapper
             id: $entity->id,
             code: $entity->code,
             description: $entity->description,
-            parentId: $entity->parentId,
+            parentId: $entity->parent_id,
             level: $entity->level,
             validFrom: $entity->valid_from,
             validTo: $entity->valid_to,

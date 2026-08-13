@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Component\Tariff\Presentation\Http\Controller;
 
+use App\Component\Tariff\Application\DTO\TariffCodeDto;
 use App\Component\Tariff\Application\Query\FindTariffCode;
 use App\Component\Tariff\Presentation\Http\ViewModel\TariffCodeViewModel;
 use Illuminate\Http\JsonResponse;
@@ -16,7 +17,7 @@ readonly class ShowTariffCodeController
     {
         $tariffCode = $this->query->execute($code);
 
-        return $tariffCode !== null
+        return $tariffCode instanceof TariffCodeDto
             ? response()->json([
                 'data' => TariffCodeViewModel::fromTariffCodeDto($tariffCode)->toArray(),
             ])
