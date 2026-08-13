@@ -1,7 +1,8 @@
 <?php
 
-use App\Providers\AppServiceProvider;
+
+use App\Component\Tariff\Infrastructure\Provider\TariffServiceProvider;
 
 return [
-    AppServiceProvider::class,
+    TariffServiceProvider::class,
 ];

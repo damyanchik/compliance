@@ -10,4 +10,14 @@ enum TariffCodeLevelEnum: int
     case HEADING = 4;
     case SUBHEADING = 6;
     case CN = 8;
+
+    public function label(): string
+    {
+        return match ($this) {
+            self::CHAPTER => 'chapter',
+            self::HEADING => 'heading',
+            self::SUBHEADING => 'subheading',
+            self::CN => 'cn',
+        };
+    }
 }

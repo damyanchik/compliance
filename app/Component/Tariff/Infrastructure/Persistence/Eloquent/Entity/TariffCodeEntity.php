@@ -2,9 +2,10 @@
 
 declare(strict_types=1);
 
-namespace App\Component\Tariff\Data\Entity;
+namespace App\Component\Tariff\Infrastructure\Persistence\Eloquent\Entity;
 
 use App\Component\Tariff\Domain\Enum\TariffCodeLevelEnum;
+use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -22,6 +23,10 @@ class TariffCodeEntity extends Model
 
     protected $casts = [
         'level' => TariffCodeLevelEnum::class,
+        'valid_from' => CarbonImmutable::class,
+        'valid_to' => CarbonImmutable::class,
+        'created_at' => CarbonImmutable::class,
+        'updated_at' => CarbonImmutable::class,
     ];
 
     public function parent(): BelongsTo
